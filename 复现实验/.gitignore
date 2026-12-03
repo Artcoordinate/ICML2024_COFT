@@ -1,0 +1,65 @@
+# ============================================================
+# COFT 轻量化复现实验 —— .gitignore
+# 原则：代码 / 数据 / 结果 / 文档全部入库；只排除缓存、环境、密钥、临时文件
+# ============================================================
+
+# ---------- Python 缓存与编译产物 ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# ---------- 虚拟环境 / 依赖目录 ----------
+.venv/
+venv/
+env/
+ENV/
+.conda/
+
+# ---------- IDE 与编辑器 ----------
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+*~
+
+# ---------- 操作系统杂项 ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# ---------- 密钥与本地配置（绝对不要上传） ----------
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*_key.txt
+api_key*
+secrets.*
+config.local.*
+
+# ---------- Office 临时锁文件 ----------
+~$*
+
+# ---------- 模型与数据缓存（首次运行会自动重新下载） ----------
+.cache/
+huggingface/
+torch/
+
+# ---------- 临时 / 试验产物（正式结果在 results20、results70 里，勿删） ----------
+*.tmp
+*.bak
+*.orig
+scratch/
+tmp/
+_dryrun/
+# 跑批时中途写坏的半成品（正常结束不会留下）
+results*/*.partial
+results*/raw_outputs.tmp.jsonl

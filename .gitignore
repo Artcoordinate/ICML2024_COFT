@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# IDE / 系统
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 密钥与本地配置
+.env
+.env.*
+*.key
+*_key.txt
+
+# 本地运行日志（不入库）
+run_log.txt
+*.log
+
+# Office / 临时文件
+~$*
+*.tmp
+*.bak

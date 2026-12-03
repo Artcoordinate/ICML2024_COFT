@@ -1,0 +1,120 @@
+{"repeat": 1, "mode": "vanilla", "sample": 1, "output": "[True, True, True, True]", "preds": [true, true, true, true], "highlighted": false}
+{"repeat": 1, "mode": "vanilla", "sample": 2, "output": "Answer: [True, True, True, True]", "preds": [true, true, true, true], "highlighted": false}
+{"repeat": 1, "mode": "vanilla", "sample": 3, "output": "Answer: [True, True, True, True, True, True]", "preds": [true, true, true, true, true, true], "highlighted": false}
+{"repeat": 1, "mode": "vanilla", "sample": 4, "output": "Answer: [False, False, False, False, False, False]", "preds": [false, false, false, false, false, false], "highlighted": false}
+{"repeat": 1, "mode": "vanilla", "sample": 5, "output": "Answer: [True, True, True, True, True, True]", "preds": [true, true, true, true, true, true], "highlighted": false}
+{"repeat": 1, "mode": "vanilla", "sample": 6, "output": "[True, True, True, True, True, True, True, True, True, True]", "preds": [true, true, true, true, true, true, true, true, true, true], "highlighted": false}
+{"repeat": 1, "mode": "vanilla", "sample": 7, "output": "[True, True, True, True, True]", "preds": [true, true, true, true, true], "highlighted": false}
+{"repeat": 1, "mode": "vanilla", "sample": 8, "output": "Answer: [False, False, False, False, False]", "preds": [false, false, false, false, false], "highlighted": false}
+{"repeat": 1, "mode": "vanilla", "sample": 9, "output": "Answer: [False, False, False, False]", "preds": [false, false, false, false], "highlighted": false}
+{"repeat": 1, "mode": "vanilla", "sample": 10, "output": "Answer: [False, False, False, False, False, False, False, False]", "preds": [false, false, false, false, false, false, false, false], "highlighted": false}
+{"repeat": 1, "mode": "vanilla", "sample": 11, "output": "[True, True, True, True, True, True, True, False]", "preds": [true, true, true, true, true, true, true, false], "highlighted": false}
+{"repeat": 1, "mode": "vanilla", "sample": 12, "output": "Answer: [True, True, True, True, True, True]", "preds": [true, true, true, true, true, true], "highlighted": false}
+{"repeat": 1, "mode": "vanilla", "sample": 13, "output": "Answer: [False, True, False, True]", "preds": [false, true, false, true], "highlighted": false}
+{"repeat": 1, "mode": "vanilla", "sample": 14, "output": "[True, True, True, True, True, True, True, True, True, True]", "preds": [true, true, true, true, true, true, true, true, true, true], "highlighted": false}
+{"repeat": 1, "mode": "vanilla", "sample": 15, "output": "Answer: [True, True, True, True, True, True, True, True, True, True]", "preds": [true, true, true, true, true, true, true, true, true, true], "highlighted": false}
+{"repeat": 1, "mode": "vanilla", "sample": 16, "output": "[True, True, True]", "preds": [true, true, true], "highlighted": false}
+{"repeat": 1, "mode": "vanilla", "sample": 17, "output": "[True, True, True, True, True, True, True, True, True, True]", "preds": [true, true, true, true, true, true, true, true, true, true], "highlighted": false}
+{"repeat": 1, "mode": "vanilla", "sample": 18, "output": "[True, True, True, False, True]", "preds": [true, true, true, false, true], "highlighted": false}
+{"repeat": 1, "mode": "vanilla", "sample": 19, "output": "Answer: [False, False, False, False, False]", "preds": [false, false, false, false, false], "highlighted": false}
+{"repeat": 1, "mode": "vanilla", "sample": 20, "output": "[True, True, True, True]", "preds": [true, true, true, true], "highlighted": false}
+{"repeat": 1, "mode": "coft", "sample": 1, "output": "[True, True, True, True]", "preds": [true, true, true, true], "highlighted": true}
+{"repeat": 1, "mode": "coft", "sample": 2, "output": "Answer: [True, True, True, True]", "preds": [true, true, true, true], "highlighted": false}
+{"repeat": 1, "mode": "coft", "sample": 3, "output": "Answer: [True, True, True, True, True, True]", "preds": [true, true, true, true, true, true], "highlighted": true}
+{"repeat": 1, "mode": "coft", "sample": 4, "output": "Answer: [False, False, False, False, False, False]", "preds": [false, false, false, false, false, false], "highlighted": false}
+{"repeat": 1, "mode": "coft", "sample": 5, "output": "[True, True, True, True, True, True]", "preds": [true, true, true, true, true, true], "highlighted": true}
+{"repeat": 1, "mode": "coft", "sample": 6, "output": "Answer: [False, False, False, False, False, False, False, False, False, False]", "preds": [false, false, false, false, false, false, false, false, false, false], "highlighted": false}
+{"repeat": 1, "mode": "coft", "sample": 7, "output": "[True, True, True, True, True]", "preds": [true, true, true, true, true], "highlighted": false}
+{"repeat": 1, "mode": "coft", "sample": 8, "output": "Answer: [False, False, False, False, False]", "preds": [false, false, false, false, false], "highlighted": false}
+{"repeat": 1, "mode": "coft", "sample": 9, "output": "Answer: [False, False, False, False]", "preds": [false, false, false, false], "highlighted": true}
+{"repeat": 1, "mode": "coft", "sample": 10, "output": "Answer: [False, False, False, False, False, False, False, False]", "preds": [false, false, false, false, false, false, false, false], "highlighted": true}
+{"repeat": 1, "mode": "coft", "sample": 11, "output": "Answer: [True, True, True, True, True, True, True, False]", "preds": [true, true, true, true, true, true, true, false], "highlighted": true}
+{"repeat": 1, "mode": "coft", "sample": 12, "output": "[True, True, True, True, True, True]", "preds": [true, true, true, true, true, true], "highlighted": true}
+{"repeat": 1, "mode": "coft", "sample": 13, "output": "Answer: [False, True, False, True]", "preds": [false, true, false, true], "highlighted": true}
+{"repeat": 1, "mode": "coft", "sample": 14, "output": "Answer: [True, True, True, True, True, True, True, True, True, True]", "preds": [true, true, true, true, true, true, true, true, true, true], "highlighted": true}
+{"repeat": 1, "mode": "coft", "sample": 15, "output": "[True, True, True, True, True, True, True, True, True, True]", "preds": [true, true, true, true, true, true, true, true, true, true], "highlighted": true}
+{"repeat": 1, "mode": "coft", "sample": 16, "output": "Answer: [True, True, True]", "preds": [true, true, true], "highlighted": true}
+{"repeat": 1, "mode": "coft", "sample": 17, "output": "[True, True, True, True, True, True, True, True, True, True]", "preds": [true, true, true, true, true, true, true, true, true, true], "highlighted": true}
+{"repeat": 1, "mode": "coft", "sample": 18, "output": "[True, True, True, True, True]", "preds": [true, true, true, true, true], "highlighted": true}
+{"repeat": 1, "mode": "coft", "sample": 19, "output": "Answer: [False, False, False, False, False]", "preds": [false, false, false, false, false], "highlighted": false}
+{"repeat": 1, "mode": "coft", "sample": 20, "output": "[True, True, True, True]", "preds": [true, true, true, true], "highlighted": true}
+{"repeat": 2, "mode": "vanilla", "sample": 1, "output": "Answer: [True, True, True, True]", "preds": [true, true, true, true], "highlighted": false}
+{"repeat": 2, "mode": "vanilla", "sample": 2, "output": "Answer: [True, True, True, True]", "preds": [true, true, true, true], "highlighted": false}
+{"repeat": 2, "mode": "vanilla", "sample": 3, "output": "Answer: [True, True, True, True, True, True]", "preds": [true, true, true, true, true, true], "highlighted": false}
+{"repeat": 2, "mode": "vanilla", "sample": 4, "output": "Answer: [False, False, False, False, False, False]", "preds": [false, false, false, false, false, false], "highlighted": false}
+{"repeat": 2, "mode": "vanilla", "sample": 5, "output": "Answer: [True, True, True, True, True, True]", "preds": [true, true, true, true, true, true], "highlighted": false}
+{"repeat": 2, "mode": "vanilla", "sample": 6, "output": "Answer: [False, False, False, False, False, False, False, False, False, False]", "preds": [false, false, false, false, false, false, false, false, false, false], "highlighted": false}
+{"repeat": 2, "mode": "vanilla", "sample": 7, "output": "[False, False, False, False, False]", "preds": [false, false, false, false, false], "highlighted": false}
+{"repeat": 2, "mode": "vanilla", "sample": 8, "output": "Answer: [False, False, False, False, False]", "preds": [false, false, false, false, false], "highlighted": false}
+{"repeat": 2, "mode": "vanilla", "sample": 9, "output": "Answer: [False, False, False, False]", "preds": [false, false, false, false], "highlighted": false}
+{"repeat": 2, "mode": "vanilla", "sample": 10, "output": "Answer: [False, False, False, False, False, False, False, False]", "preds": [false, false, false, false, false, false, false, false], "highlighted": false}
+{"repeat": 2, "mode": "vanilla", "sample": 11, "output": "[True, True, True, True, True, True, True, False]", "preds": [true, true, true, true, true, true, true, false], "highlighted": false}
+{"repeat": 2, "mode": "vanilla", "sample": 12, "output": "Answer: [True, True, True, True, True, True]", "preds": [true, true, true, true, true, true], "highlighted": false}
+{"repeat": 2, "mode": "vanilla", "sample": 13, "output": "Answer: [False, True, False, True]", "preds": [false, true, false, true], "highlighted": false}
+{"repeat": 2, "mode": "vanilla", "sample": 14, "output": "[True, True, True, True, True, True, True, True, True, True]", "preds": [true, true, true, true, true, true, true, true, true, true], "highlighted": false}
+{"repeat": 2, "mode": "vanilla", "sample": 15, "output": "[True, True, True, True, True, True, True, True, True, True]", "preds": [true, true, true, true, true, true, true, true, true, true], "highlighted": false}
+{"repeat": 2, "mode": "vanilla", "sample": 16, "output": "Answer: [True, True, True]", "preds": [true, true, true], "highlighted": false}
+{"repeat": 2, "mode": "vanilla", "sample": 17, "output": "[True, True, True, True, True, True, True, True, True, True]", "preds": [true, true, true, true, true, true, true, true, true, true], "highlighted": false}
+{"repeat": 2, "mode": "vanilla", "sample": 18, "output": "[True, True, True, False, True]", "preds": [true, true, true, false, true], "highlighted": false}
+{"repeat": 2, "mode": "vanilla", "sample": 19, "output": "Answer: [False, False, False, False, False]", "preds": [false, false, false, false, false], "highlighted": false}
+{"repeat": 2, "mode": "vanilla", "sample": 20, "output": "[True, True, True, True]", "preds": [true, true, true, true], "highlighted": false}
+{"repeat": 2, "mode": "coft", "sample": 1, "output": "[True, True, True, True]", "preds": [true, true, true, true], "highlighted": true}
+{"repeat": 2, "mode": "coft", "sample": 2, "output": "Answer: [True, True, True, True]", "preds": [true, true, true, true], "highlighted": false}
+{"repeat": 2, "mode": "coft", "sample": 3, "output": "[True, True, True, True, True, True]", "preds": [true, true, true, true, true, true], "highlighted": true}
+{"repeat": 2, "mode": "coft", "sample": 4, "output": "Answer: [False, False, False, False, False, False]", "preds": [false, false, false, false, false, false], "highlighted": false}
+{"repeat": 2, "mode": "coft", "sample": 5, "output": "Answer: [True, True, True, True, True, True]", "preds": [true, true, true, true, true, true], "highlighted": true}
+{"repeat": 2, "mode": "coft", "sample": 6, "output": "Answer: [False, False, False, False, False, False, False, False, False, False]", "preds": [false, false, false, false, false, false, false, false, false, false], "highlighted": false}
+{"repeat": 2, "mode": "coft", "sample": 7, "output": "[False, False, False, False, False]", "preds": [false, false, false, false, false], "highlighted": false}
+{"repeat": 2, "mode": "coft", "sample": 8, "output": "Answer: [False, False, False, False, False]", "preds": [false, false, false, false, false], "highlighted": false}
+{"repeat": 2, "mode": "coft", "sample": 9, "output": "Answer: [False, False, False, False]", "preds": [false, false, false, false], "highlighted": true}
+{"repeat": 2, "mode": "coft", "sample": 10, "output": "Answer: [False, False, False, False, False, False, False, False]", "preds": [false, false, false, false, false, false, false, false], "highlighted": true}
+{"repeat": 2, "mode": "coft", "sample": 11, "output": "Answer: [True, True, True, True, True, True, True, False]", "preds": [true, true, true, true, true, true, true, false], "highlighted": true}
+{"repeat": 2, "mode": "coft", "sample": 12, "output": "[True, True, True, True, True, True]", "preds": [true, true, true, true, true, true], "highlighted": true}
+{"repeat": 2, "mode": "coft", "sample": 13, "output": "Answer: [False, True, False, True]", "preds": [false, true, false, true], "highlighted": true}
+{"repeat": 2, "mode": "coft", "sample": 14, "output": "[True, True, True, True, True, True, True, True, True, True]", "preds": [true, true, true, true, true, true, true, true, true, true], "highlighted": true}
+{"repeat": 2, "mode": "coft", "sample": 15, "output": "[True, True, True, True, True, True, True, True, True, True]", "preds": [true, true, true, true, true, true, true, true, true, true], "highlighted": true}
+{"repeat": 2, "mode": "coft", "sample": 16, "output": "Answer: [True, True, True]", "preds": [true, true, true], "highlighted": true}
+{"repeat": 2, "mode": "coft", "sample": 17, "output": "[True, True, True, True, True, True, True, True, True, True]", "preds": [true, true, true, true, true, true, true, true, true, true], "highlighted": true}
+{"repeat": 2, "mode": "coft", "sample": 18, "output": "[True, True, True, True, True]", "preds": [true, true, true, true, true], "highlighted": true}
+{"repeat": 2, "mode": "coft", "sample": 19, "output": "Answer: [False, False, False, False, False]", "preds": [false, false, false, false, false], "highlighted": false}
+{"repeat": 2, "mode": "coft", "sample": 20, "output": "[True, True, True, True]", "preds": [true, true, true, true], "highlighted": true}
+{"repeat": 3, "mode": "vanilla", "sample": 1, "output": "[True, True, True, True]", "preds": [true, true, true, true], "highlighted": false}
+{"repeat": 3, "mode": "vanilla", "sample": 2, "output": "Answer: [True, True, True, True]", "preds": [true, true, true, true], "highlighted": false}
+{"repeat": 3, "mode": "vanilla", "sample": 3, "output": "[True, True, True, True, True, True]", "preds": [true, true, true, true, true, true], "highlighted": false}
+{"repeat": 3, "mode": "vanilla", "sample": 4, "output": "Answer: [False, False, False, False, False, False]", "preds": [false, false, false, false, false, false], "highlighted": false}
+{"repeat": 3, "mode": "vanilla", "sample": 5, "output": "Answer: [True, True, True, True, True, True]", "preds": [true, true, true, true, true, true], "highlighted": false}
+{"repeat": 3, "mode": "vanilla", "sample": 6, "output": "[True, True, True, True, True, True, True, True, True, True]", "preds": [true, true, true, true, true, true, true, true, true, true], "highlighted": false}
+{"repeat": 3, "mode": "vanilla", "sample": 7, "output": "[True, True, True, True, True]", "preds": [true, true, true, true, true], "highlighted": false}
+{"repeat": 3, "mode": "vanilla", "sample": 8, "output": "Answer: [False, False, False, False, False]", "preds": [false, false, false, false, false], "highlighted": false}
+{"repeat": 3, "mode": "vanilla", "sample": 9, "output": "Answer: [False, False, False, False]", "preds": [false, false, false, false], "highlighted": false}
+{"repeat": 3, "mode": "vanilla", "sample": 10, "output": "Answer: [False, False, False, False, False, False, False, False]", "preds": [false, false, false, false, false, false, false, false], "highlighted": false}
+{"repeat": 3, "mode": "vanilla", "sample": 11, "output": "[True, True, True, True, True, True, True, False]", "preds": [true, true, true, true, true, true, true, false], "highlighted": false}
+{"repeat": 3, "mode": "vanilla", "sample": 12, "output": "[True, True, True, True, True, True]", "preds": [true, true, true, true, true, true], "highlighted": false}
+{"repeat": 3, "mode": "vanilla", "sample": 13, "output": "[False, False, False, False]", "preds": [false, false, false, false], "highlighted": false}
+{"repeat": 3, "mode": "vanilla", "sample": 14, "output": "[True, True, True, True, True, True, True, True, True, True]", "preds": [true, true, true, true, true, true, true, true, true, true], "highlighted": false}
+{"repeat": 3, "mode": "vanilla", "sample": 15, "output": "Answer: [True, True, True, True, True, True, True, True, True, True]", "preds": [true, true, true, true, true, true, true, true, true, true], "highlighted": false}
+{"repeat": 3, "mode": "vanilla", "sample": 16, "output": "[True, True, True]", "preds": [true, true, true], "highlighted": false}
+{"repeat": 3, "mode": "vanilla", "sample": 17, "output": "[True, True, True, True, True, True, True, True, True, True]", "preds": [true, true, true, true, true, true, true, true, true, true], "highlighted": false}
+{"repeat": 3, "mode": "vanilla", "sample": 18, "output": "[True, True, True, False, True]", "preds": [true, true, true, false, true], "highlighted": false}
+{"repeat": 3, "mode": "vanilla", "sample": 19, "output": "Answer: [False, False, False, False, False]", "preds": [false, false, false, false, false], "highlighted": false}
+{"repeat": 3, "mode": "vanilla", "sample": 20, "output": "[True, True, True, True]", "preds": [true, true, true, true], "highlighted": false}
+{"repeat": 3, "mode": "coft", "sample": 1, "output": "[True, True, True, True]", "preds": [true, true, true, true], "highlighted": true}
+{"repeat": 3, "mode": "coft", "sample": 2, "output": "Answer: [True, True, True, True]", "preds": [true, true, true, true], "highlighted": false}
+{"repeat": 3, "mode": "coft", "sample": 3, "output": "Answer: [True, True, True, True, True, True]", "preds": [true, true, true, true, true, true], "highlighted": true}
+{"repeat": 3, "mode": "coft", "sample": 4, "output": "Answer: [False, False, False, False, False, False]", "preds": [false, false, false, false, false, false], "highlighted": false}
+{"repeat": 3, "mode": "coft", "sample": 5, "output": "Answer: [True, True, True, True, True, True]", "preds": [true, true, true, true, true, true], "highlighted": true}
+{"repeat": 3, "mode": "coft", "sample": 6, "output": "Answer: [False, False, False, False, False, False, False, False, False, False]", "preds": [false, false, false, false, false, false, false, false, false, false], "highlighted": false}
+{"repeat": 3, "mode": "coft", "sample": 7, "output": "[False, False, False, False, False]", "preds": [false, false, false, false, false], "highlighted": false}
+{"repeat": 3, "mode": "coft", "sample": 8, "output": "Answer: [False, False, False, False, False]", "preds": [false, false, false, false, false], "highlighted": false}
+{"repeat": 3, "mode": "coft", "sample": 9, "output": "Answer: [False, False, False, False]", "preds": [false, false, false, false], "highlighted": true}
+{"repeat": 3, "mode": "coft", "sample": 10, "output": "[False, False, False, False, False, False, False, False]", "preds": [false, false, false, false, false, false, false, false], "highlighted": true}
+{"repeat": 3, "mode": "coft", "sample": 11, "output": "Answer: [True, True, True, True, True, True, True, True]", "preds": [true, true, true, true, true, true, true, true], "highlighted": true}
+{"repeat": 3, "mode": "coft", "sample": 12, "output": "[True, True, True, True, True, True]", "preds": [true, true, true, true, true, true], "highlighted": true}
+{"repeat": 3, "mode": "coft", "sample": 13, "output": "Answer: [False, True, False, True]", "preds": [false, true, false, true], "highlighted": true}
+{"repeat": 3, "mode": "coft", "sample": 14, "output": "Answer: [True, True, True, True, True, True, True, True, True, True]", "preds": [true, true, true, true, true, true, true, true, true, true], "highlighted": true}
+{"repeat": 3, "mode": "coft", "sample": 15, "output": "Answer: [True, True, True, True, True, True, True, True, True, True]", "preds": [true, true, true, true, true, true, true, true, true, true], "highlighted": true}
+{"repeat": 3, "mode": "coft", "sample": 16, "output": "Answer: [True, True, True]", "preds": [true, true, true], "highlighted": true}
+{"repeat": 3, "mode": "coft", "sample": 17, "output": "[True, True, True, True, True, True, True, True, True, True]", "preds": [true, true, true, true, true, true, true, true, true, true], "highlighted": true}
+{"repeat": 3, "mode": "coft", "sample": 18, "output": "[True, True, True, True, True]", "preds": [true, true, true, true, true], "highlighted": true}
+{"repeat": 3, "mode": "coft", "sample": 19, "output": "Answer: [False, False, False, False, False]", "preds": [false, false, false, false, false], "highlighted": false}
+{"repeat": 3, "mode": "coft", "sample": 20, "output": "Answer: [True, True, True, True]", "preds": [true, true, true, true], "highlighted": true}

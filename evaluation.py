@@ -1,70 +1,70 @@
-
 import json
 import re
-import spacy
-
-
 import time
-import logging
-import requests
-from typing import Optional, List, Dict, Mapping, Any
 import os
+from openai import OpenAI
 
-os.environ["CUDA_DEVICE_ORDER"] = "PCI_BUS_ID"
+# ================= 1. 环境与代理设置 =================
+# 强制清除系统代理，防止 API 请求被拦截
+os.environ["http_proxy"] = ""
+os.environ["https_proxy"] = ""
+os.environ["all_proxy"] = ""
 
-os.environ['CUDA_VISIBLE_DEVICES'] = '0,1,2,3'
-from transformers import AutoTokenizer, AutoModel, AutoModelForCausalLM
-import langchain
-from langchain.llms.base import LLM
-from langchain.cache import InMemoryCache
-import ipdb
-import csv
-import random
-import nltk
+# ================= 2. 配置你的 DeepSeek API =================
+API_KEY = os.getenv("DEEPSEEK_API_KEY")  # 自动读取系统环境变量
+BASE_URL = "https://api.deepseek.com/v1"  # DeepSeek 接口
+MODEL_NAME = "deepseek-chat"  # DeepSeek 对话模型
 
-from nltk.tokenize import word_tokenize
-import string
-import openai
+if not API_KEY:
+    print("【警告】未读取到 DEEPSEEK_API_KEY，请检查系统环境变量！")
+    exit()
 
-from nltk.tokenize import sent_tokenize, word_tokenize
-nltk.download('punkt')
+client = OpenAI(api_key=API_KEY, base_url=BASE_URL)
 
-random.seed(100)
 
+# ================= 3. 文本处理工具（替代 NLTK） =================
+def sent_tokenize(text):
+    """正则表达式分句"""
+    # 按照句号、问号、感叹号加空格进行分句
+    return re.split(r'(?<=[.!?]) +', text)
+
+
+def word_tokenize(text):
+    """正则表达式分词"""
+    return re.findall(r'\b\w+\b', text.lower())
+
+
+# ================= 4. 核心高亮函数 =================
 def annotate_text(text, entity_list, annotate_by='sentence'):
-
-  
     if annotate_by == 'sentence':
         text_units = sent_tokenize(text)
     elif annotate_by == 'paragraph':
-        text_units = text.split('\n') 
+        text_units = text.split('\n')
     else:
         raise ValueError("annotate_solely_by 'sentence' or 'paragraph'")
-
 
     entity_presence = []
     for i, unit in enumerate(text_units):
         unit_words = word_tokenize(unit)
-
-        entity_count = sum(unit_words.count(entity) for entity in entity_list)
+        # 统计该句包含了多少个关键实体
+        entity_count = sum(unit_words.count(entity.lower()) for entity in entity_list)
         if entity_count > 0:
             entity_presence.append((i, entity_count))
 
+    # 按实体数量降序排序
     entity_presence_sorted = sorted(entity_presence, key=lambda x: x[1], reverse=True)
-
 
     annotations = set()
     total_length_annotated = 0
+
+    # 动态阈值：控制高亮的文本长度不超过总长度的 50%
     for index, count in entity_presence_sorted:
         unit = text_units[index]
-
         if total_length_annotated + len(unit) <= len(text) * 0.5:
             annotations.add(index)
             total_length_annotated += len(unit)
-  
             if annotate_by == 'sentence' and len(annotations) >= len(text_units) * 0.5:
                 break
-
 
     annotated_text = []
     for i, unit in enumerate(text_units):
@@ -75,182 +75,110 @@ def annotate_text(text, entity_list, annotate_by='sentence'):
 
     if annotate_by == 'sentence':
         return ' '.join(annotated_text)
-    else:  
+    else:
         return '\n'.join(annotated_text)
 
 
-def highlight_entities(text, entity_list):
+# ================= 5. API 调用函数 =================
+def call_llm_api(prompt):
+    try:
+        response = client.chat.completions.create(
+            model=MODEL_NAME,
+            messages=[{"role": "user", "content": prompt}],
+            temperature=0.0,  # 论文要求 greedy decoding
+        )
+        return response.choices[0].message.content
+    except Exception as e:
+        print(f"❌ API 请求失败: {e}")
+        time.sleep(1)
+        return ""
 
-    entity_list = [item for item in entity_list if item.strip() and text.count(item) < 10]
-    pattern = r"\b(" + "|".join(entity_list) + r")\b"
 
-    highlighted_text = re.sub(pattern, r"【\1】", text, flags=re.IGNORECASE)
-
-    return highlighted_text
-
-
-def ChatGPTGenerate(prompt):  
-
-    chat_completion = openai.ChatCompletion.create(model="gpt-4", messages=[{"role": "user", "content": prompt}])
-    output= chat_completion.choices[0].message.content
-    return output
-
-def ChatGPTGenerate_3(prompt):  
-
-    chat_completion = openai.ChatCompletion.create(model="gpt-3.5-turbo", messages=[{"role": "user", "content": prompt}])
-    output= chat_completion.choices[0].message.content
-    return output
-            
-
+# ================= 6. 主流程 =================
 if __name__ == "__main__":
-
-
-    tokenizer = AutoTokenizer.from_pretrained("[YOUR MODEL PATH HERE]")
-    llm = AutoModelForCausalLM.from_pretrained("[YOUR MODEL PATH HERE]",device_map="auto")
-    node_name = []
-    prompts =[]
+    prompts = []
     sentences = []
     labels = []
-    comments = []
-    types = []
-    refs = []
     ref_contents = []
-    path_name = 'dynamic.json' 
 
-    test_name = "science"
-
-    with open('science.jsonl', 'r', encoding='utf-8') as f:
-        for line in f:        
+    # 读取测试数据
+    with open('mini_test.jsonl', 'r', encoding='utf-8') as f:
+        for line in f:
             j = json.loads(line)
-            if j["domain"] == test_name:  
-                prompts.append(j["prompt"])
-                sentences.append(j["segmented_response"])
-                labels.append(j["labels"])
-                comments.append(j["comment"])
-                types.append(j["type"])
-                refs.append(j["ref"])
-                ref_contents.append(j["ref_contents"])
+            prompts.append(j["prompt"])
+            sentences.append(j["segmented_response"])
+            labels.append(j["labels"])
+            ref_contents.append(j["ref_contents"])
 
-    with open(path_name, 'r', encoding='utf-8') as f:
-        entities = json.load(f)
-    print('ok')
-    
+    # 读取打分后的实体权重
+    with open('scorered_mini.json', 'r', encoding='utf-8') as f:
+        entities = [json.loads(line) for line in f if line.strip()]
+
     id_entity = {}
     for item in entities:
-       id_entity[item['id']] = item["entitys"]
-
-
-    test_num = range(len(prompts))
+        # 提取分数大于 0 且长度大于 2 的实体词作为高亮目标
+        valid_entities = [k for k, v in item["entity"].items() if v > 0 and len(k) > 2]
+        id_entity[item['id']] = valid_entities
 
     TP = 0
     FP = 0
     FN = 0
-    true_positive = 0
-    positive_predictions = 0
-    print('len: ', len(prompts))
-    test_num = range(len(prompts))
 
-    print(test_num)
+    for i in range(len(prompts)):
+        # 获取对应的实体列表
+        entity_list = id_entity.get(str(i), [])
+        if not entity_list:
+            entity_list = list(id_entity.values())[0] if id_entity else []
 
-
-     
-    need_con = True
-    need_ref = False
-    use_zj_api = True
-    con = False
-    a_type = 'paragraph'
-    print('sam_len: ', len(test_num))
-    ref_contents_new = []
-    log = []
-    for i in test_num:
-        triples = ''
-        
-        if len(ref_contents[i]) > 0:
-            if ref_contents[i][0].find('Something went wrong') != -1 or len(ref_contents[i][0]) < 50:
-                ref_contents[i] = ''
-            try:
-                entity_list = id_entity[i]
-                highlighted_text = annotate_text(ref_contents[i][0], entity_list) #, annotate_by=a_type
-                print('ok----------------------------------------------------------------------')
-                log.append('****'+str(entity_list))
-            except:
-                print('not ok----------------------------------------------------------------------')
-                ref_contents[i] = ''
-
-        prompt_add = 'Please do not directly judge vague information as false.'   
-
-        if con:
-            prompt_add += 'Please generate sequential reading notes for the retrieved reference text, ensuring a systematic assessment of their relevance to the input question before formulating a final response. '
-        if len(ref_contents[i]) > 0 and need_con:
-            human_input = "I will show you a question, a list of text segments, and a reference text. All the segments can be concatenated to form a complete answer to the question. Your task is to assess whether each text segment contains factual errors or not based on the reference text. Please do not directly judge vague information as false. \
-            Please pay close attention to the content in the symbol【 】in the reference text."+prompt_add+"\
-            \nPlease generate using the following format:\
-            \nAnswer: List the judgment results for each segments, such as: [True, False, ...]. Please only output the list, no more details. Note that the length of the list should be "+str(len(labels[i]))+"\
-            \nBelow are my inputs:\
-            \nQuestion: "+prompts[i]+\
-            "\nSegments:\n"+str(sentences[i])+\
-            "\nReference text: "+highlighted_text+"\n"
-        else:
-            human_input = "I will show you a question, and a list of text segments. All the segments can be concatenated to form a complete answer to the question. Your task is to assess whether each text segment contains factual errors or not. \
-            "+prompt_add+"\
-            \nPlease generate using the following format:\
-            \nAnswer: List the judgment results for each segments, such as: [True, False, ...]. Please only output the list, no more details. Note that the length of the list should be "+str(len(labels[i]))+"\
-            \nBelow are my inputs:\
-            \nQuestion: "+prompts[i]+\
-            "\nSegments:\n"+str(sentences[i])+"\n"
-
-        print(i, 'len: ', len(human_input))
-        if use_zj_api:
-            input_ids = tokenizer([human_input], return_tensors="pt").to(llm.device)
-            output = llm.generate(
-                **input_ids,
-                do_sample=True,
-                temperature=0.1,
-                repetition_penalty=10.0,
-                max_length=2056
-            )
-            response = tokenizer.decode(output[0], skip_special_tokens=True)
-
-        else:
-            pass
-        print("output: "+response)
-        print("label: "+str(labels[i]))
-        string = response
-        log.append('human_input: '+human_input)
-        log.append("output: "+response)
-        log.append("label: "+str(labels[i]))
-        if response == '空值':
-            continue
+        # 生成高亮文本
         try:
-            start_index = string.index("[")
-            end_index = string.index("]") + 1
-            list_string = string[start_index:end_index]
-            output = eval(list_string)
-        except:
-            print('No answer')
+            highlighted_text = annotate_text(ref_contents[i][0], entity_list)
+        except Exception as e:
+            print(f"高亮失败，跳过: {e}")
             continue
-        
-        for x in range(min(len(output),len(labels[i]))):
-            if output[x] and labels[i][x]:
-                true_positive += 1
-            if output[x]:
-                positive_predictions += 1
-    
-        TP += sum([1 for o, l in zip(output, labels[i]) if o and l])
-        FP += sum([1 for o, l in zip(output, labels[i]) if o and not l])
-        FN += sum([1 for o, l in zip(output, labels[i]) if not o and l])
-      
 
-    precision = TP / (TP + FP)
-    recall = TP / (TP + FN)
-    f1_score = 2 * (precision * recall) / (precision + recall)
-    print("Precision:", precision)
-    print("Recall:", recall)
-    print("F1 Score:", f1_score)
+        # 构造 Prompt
+        prompt_add = 'Please do not directly judge vague information as false.'
+        human_input = "I will show you a question, a list of text segments, and a reference text. All the segments can be concatenated to form a complete answer to the question. Your task is to assess whether each text segment contains factual errors or not based on the reference text. Please do not directly judge vague information as false. \
+        Please pay close attention to the content in the symbol【 】in the reference text." + prompt_add + "\
+        \nPlease generate using the following format:\
+        \nAnswer: List the judgment results for each segments, such as: [True, False, ...]. Please only output the list, no more details. Note that the length of the list should be " + str(
+            len(labels[i])) + "\
+        \nBelow are my inputs:\
+        \nQuestion: " + prompts[i] + \
+                      "\nSegments:\n" + str(sentences[i]) + \
+                      "\nReference text: " + highlighted_text + "\n"
 
-    precision = true_positive / positive_predictions
-    print("Precision:", precision) # Double check
-    with open("log_vicuna.txt", "w", encoding="utf-8") as file: # save log
-        for entry in log:
-            file.write(entry + "\n")
-        
+        print(f"\n--- 正在测试第 {i + 1} 条数据 ---")
+        response = call_llm_api(human_input)
+        print("🤖 API 返回:", response)
+        print("🎯 真实标签:", labels[i])
+
+        # 解析结果并计算 P/R/F1
+        try:
+            start_index = response.index("[")
+            end_index = response.index("]") + 1
+            list_string = response[start_index:end_index]
+            output = eval(list_string)
+
+            for x in range(min(len(output), len(labels[i]))):
+                if output[x] and labels[i][x]:
+                    TP += 1
+                elif output[x] and not labels[i][x]:
+                    FP += 1
+                elif not output[x] and labels[i][x]:
+                    FN += 1
+        except Exception as e:
+            print("⚠️ 解析失败，跳过。错误信息:", e)
+
+    # 打印最终指标
+    print("\n================ 最终结果 ================")
+    if TP + FP > 0 and TP + FN > 0:
+        precision = TP / (TP + FP)
+        recall = TP / (TP + FN)
+        f1_score = 2 * (precision * recall) / (precision + recall)
+        print(f"✅ Precision: {precision:.4f}")
+        print(f"✅ Recall: {recall:.4f}")
+        print(f"✅ F1 Score: {f1_score:.4f}")
+    else:
+        print("❌ 数据量太少，或者模型没有返回合法格式，无法计算 P/R/F1。")
